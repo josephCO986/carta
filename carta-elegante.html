@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Rebeka - Una Carta Especial ✨</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+  
+  :root {
+    --primary: #d63384;
+    --secondary: #6f42c1;
+    --accent: #fd7e14;
+    --gold: #ffc107;
+    --rose: #e91e63;
+    --lavender: #8b5fbf;
+    --cream: #fff8f0;
+    --dark: #2d1b4e;
+    --text: #4a4a4a;
+    --light-text: #6c757d;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 50%, var(--rose) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--text);
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  /* Estrellas de fondo */
+  .stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  
+  /* Contenedor principal */
+  .envelope-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .envelope {
+    position: relative;
+    max-width: 800px;
+    width: 100%;
+    perspective: 1000px;
+  }
+  
+  .envelope-flap {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(45deg, var(--gold) 0%, var(--accent) 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 80%);
+    transform-origin: 50% 0;
+    animation: flapOpen 2s ease-out 0.5s both;
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  }
+  
+  @keyframes flapOpen {
+    0% { transform: rotateX(0deg); }
+    100% { transform: rotateX(-180deg); }
+  }
+  
+  .letter {
+    background: var(--cream);
+    border-radius: 0 0 25px 25px;
+    padding: 4rem 3rem 3rem;
+    position: relative;
+    margin-top: -100px;
+    z-index: 2;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    transform: translateY(50px);
+    animation: letterSlideUp 1.5s ease-out 1s both;
+    border: 3px solid var(--gold);
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(255, 193, 7, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(214, 51, 132, 0.1) 0%, transparent 50%);
+  }
+  
+  @keyframes letterSlideUp {
+    0% { transform: translateY(50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  
+  /* Decoraciones de la carta */
+  .letter::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 30px;
+    background: var(--gold);
+    border-radius: 0 0 40px 40px;
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+  }
+  
+  .letter::after {
+    content: '💌';
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    z-index: 4;
+    animation: bounce 2s infinite ease-in-out 2s;
+  }
+  
+  @keyframes bounce {
+    0%, 20%, 60%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    80% { transform: translateX(-50%) translateY(-5px); }
+  }
+  
+  /* Tipografía y contenido */
+  .date {
+    text-align: right;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: var(--light-text);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  
+  .greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--primary), var(--secondary), var(--rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+  }
+  
+  .greeting::after {
+    content: '✨';
+    position: absolute;
+    right: -10px;
+    top: 0;
+    animation: sparkle 2s infinite ease-in-out;
+  }
+  
+  @keyframes sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.2) rotate(10deg); }
+  }
+  
+  .letter-content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 1.8rem;
+    text-align: justify;
+    position: relative;
+    padding-left: 2rem;
+  }
+  
+  .letter-content p::before {
+    content: '"';
+    position: absolute;
+    left: 0;
+    top: -10px;
+    font-size: 3rem;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    opacity: 0.7;
+  }
+  
+  .letter-content p:last-of-type::after {
+    content: '"';
+    position: absolute;
+    right: 0;
+    bottom: -20px;
+    font-size: 3rem;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    opacity: 0.7;
+  }
+  
+  .highlight {
+    background: linear-gradient(45deg, var(--gold), var(--accent));
+    color: white;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3);
+  }
+  
+  .poem {
+    background: linear-gradient(135deg, rgba(214, 51, 132, 0.1), rgba(111, 66, 193, 0.1));
+    border-left: 4px solid var(--primary);
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 0 15px 15px 0;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    text-align: center;
+    font-style: italic;
+  }
+  
+  .interactive-heart {
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.3em;
+    color: var(--rose);
+  }
+  
+  .interactive-heart:hover {
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 10px var(--rose));
+  }
+  
+  .signature-section {
+    margin-top: 3rem;
+    text-align: center;
+    position: relative;
+  }
+  
+  .signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    transform: rotate(-2deg);
+  }
+  
+  .from {
+    color: var(--light-text);
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+  
+  .magic-button {
+    background: linear-gradient(45deg, var(--primary), var(--rose));
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 2rem auto;
+    display: block;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(214, 51, 132, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .magic-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+  
+  .magic-button:hover::before {
+    left: 100%;
+  }
+  
+  .magic-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(214, 51, 132, 0.4);
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .envelope-container {
+      padding: 1rem;
+    }
+    
+    .letter {
+      padding: 3rem 2rem 2rem;
+      margin-top: -80px;
+    }
+    
+    .letter-content p {
+      padding-left: 1rem;
+      font-size: 1.1rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- Estrellas de fondo -->
+  <div class="stars" id="stars"></div>
+  
+  <div class="envelope-container">
+    <div class="envelope">
+      <div class="envelope-flap"></div>
+      <div class="letter">
+        <div class="date">Septiembre 27, 2025</div>
+        
+        <h1 class="greeting">Querida Rebeka</h1>
+        
+        <div class="letter-content">
+          <p>
+            En este momento especial, quiero dedicarte estas palabras que nacen desde lo más profundo de mi corazón. 
+            <span class="highlight">Eres una persona extraordinaria</span>, llena de luz y bondad, 
+            que ilumina cada espacio por donde caminas.
+          </p>
+          
+          <p>
+            Tu sonrisa tiene el poder mágico de transformar los días grises en arcoíris, 
+            y tu presencia hace que el mundo sea un lugar más hermoso y lleno de esperanza. 
+            Cada conversación contigo es un regalo, cada risa compartida es un tesoro que guardo con cariño.
+          </p>
+          
+          <div class="poem">
+            Como las estrellas brillan en la noche oscura,<br>
+            así brillas tú con tu alma pura.<br>
+            Rebeka, eres poesía en movimiento,<br>
+            una melodía que alegra cada momento. <span class="interactive-heart" onclick="createHeartExplosion(event)">💖</span>
+          </div>
+          
+          <p>
+            Quiero que sepas que <span class="highlight">eres valiosa, única e irreemplazable</span>. 
+            Tus sueños son válidos, tus metas son alcanzables, y tu felicidad es importante. 
+            Nunca permitas que nadie te haga creer lo contrario, porque tu valor es inconmensurable.
+          </p>
+          
+          <p>
+            Esta carta es mi manera de decirte que el universo es más bonito porque tú existes en él. 
+            Que cada día que amaneces, el mundo se llena de más posibilidades, más amor y más magia. 
+            <span class="interactive-heart" onclick="createHeartExplosion(event)">✨</span> 
+            <em>Gracias por ser exactamente quien eres.</em>
+          </p>
+        </div>
+        
+        <button class="magic-button" onclick="revelarMensajeSecreto()">
+          Descubre un mensaje secreto 🎁
+        </button>
+        
+        <div class="signature-section">
+          <div class="signature" id="firma">Con infinito cariño</div>
+          <div class="from">— Alguien que admira tu hermosa alma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Crear estrellas de fondo
+  function createStars() {
+    const starsContainer = document.getElementById('stars');
+    const numStars = 50;
+    
+    for (let i = 0; i < numStars; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.width = Math.random() * 3 + 1 + 'px';
+      star.style.height = star.style.width;
+      star.style.animationDelay = Math.random() * 3 + 's';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      starsContainer.appendChild(star);
+    }
+  }
+  
+  // Explosión de corazones
+  function createHeartExplosion(event) {
+    const hearts = ['💖', '💕', '💗', '💓', '💝', '✨', '🌟', '💫'];
+    const colors = ['#d63384', '#6f42c1', '#fd7e14', '#ffc107', '#e91e63'];
+    
+    for (let i = 0; i < 12; i++) {
+      const heart = document.createElement('div');
+      const randomHeart = hearts[Math.floor(Math.random() * hearts.length)];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      
+      heart.innerHTML = randomHeart;
+      heart.style.cssText = `
+        position: fixed;
+        font-size: 20px;
+        color: ${randomColor};
+        pointer-events: none;
+        z-index: 1000;
+        left: ${event.clientX}px;
+        top: ${event.clientY}px;
+        animation: heartExplode 2s ease-out forwards;
+      `;
+      
+      const angle = (Math.PI * 2 * i) / 12;
+      const velocity = 100 + Math.random() * 100;
+      
+      heart.style.setProperty('--dx', Math.cos(angle) * velocity + 'px');
+      heart.style.setProperty('--dy', Math.sin(angle) * velocity + 'px');
+      
+      document.body.appendChild(heart);
+      
+      setTimeout(() => {
+        if (document.body.contains(heart)) {
+          document.body.removeChild(heart);
+        }
+      }, 2000);
+    }
+  }
+  
+  // Añadir animación CSS para la explosión de corazones
+  const heartStyle = document.createElement('style');
+  heartStyle.textContent = `
+    @keyframes heartExplode {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(0.5);
+        opacity: 0;
+      }
+    }
+  `;
+  document.head.appendChild(heartStyle);
+  
+  // Mensajes secretos
+  const mensajesSecretos = [
+    "🌺 Tu alma es como un jardín en eterna primavera",
+    "🌙 Eres la estrella más brillante en mi constelación de recuerdos",
+    "🦋 Como una mariposa, llevas belleza donde quiera que vayas",
+    "🌈 Tu corazón es un arcoíris que colorea la vida de otros",
+    "💎 Eres un diamante único en un mundo de piedras comunes",
+    "🕊️ Tu paz interior es contagiosa y sanadora",
+    "🌸 Floreces con gracia natural en cada estación de tu vida",
+    "⭐ Brillas con luz propia, no necesitas reflejar la de otros"
+  ];
+  
+  function revelarMensajeSecreto() {
+    const mensaje = mensajesSecretos[Math.floor(Math.random() * mensajesSecretos.length)];
+    
+    // Crear overlay
+    const overlay = document.createElement('div');
+    overlay.style.cssText = `
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(45, 27, 78, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 0.5s ease-out;
+    `;
+    
+    const messageBox = document.createElement('div');
+    messageBox.style.cssText = `
+      background: linear-gradient(135deg, #fff8f0 0%, #ffffff 100%);
+      padding: 3rem;
+      border-radius: 30px;
+      text-align: center;
+      max-width: 500px;
+      margin: 2rem;
+      box-shadow: 0 30px 60px rgba(214, 51, 132, 0.3);
+      border: 3px solid #ffc107;
+      animation: messageAppear 0.8s ease-out 0.2s both;
+      position: relative;
+    `;
+    
+    messageBox.innerHTML = `
+      <div style="font-size: 2.5rem; margin-bottom: 1rem;">${mensaje}</div>
+      <div style="font-family: 'Dancing Script', cursive; font-size: 1.3rem; color: #6c757d; margin-bottom: 2rem;">
+        Un recordatorio especial para ti, Rebeka
+      </div>
+      <button onclick="this.parentElement.parentElement.remove()" style="
+        background: linear-gradient(45deg, #d63384, #e91e63);
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(214, 51, 132, 0.3);
+      " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        Cerrar ✨
+      </button>
+    `;
+    
+    overlay.appendChild(messageBox);
+    document.body.appendChild(overlay);
+    
+    // Añadir estilos de animación
+    const animationStyle = document.createElement('style');
+    animationStyle.textContent = `
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes messageAppear {
+        0% {
+          opacity: 0;
+          transform: scale(0.7) translateY(50px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+    `;
+    document.head.appendChild(animationStyle);
+    
+    // Eliminar estilos después de la animación
+    setTimeout(() => {
+      if (document.head.contains(animationStyle)) {
+        document.head.removeChild(animationStyle);
+      }
+    }, 2000);
+  }
+  
+  // Inicializar estrellas cuando cargue la página
+  document.addEventListener('DOMContentLoaded', () => {
+    createStars();
+  });
+  
+  // Personalizar la firma
+  document.getElementById('firma').addEventListener('click', function() {
+    const firmas = [
+      'Con infinito cariño',
+      'Tu admirador secreto',
+      'Alguien que cree en ti',
+      'Con amor sincero',
+      'Tu amigo del alma'
+    ];
+    this.textContent = firmas[Math.floor(Math.random() * firmas.length)];
+  });
+</script>
+</body>
+</html>

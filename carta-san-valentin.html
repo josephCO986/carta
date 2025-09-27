@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡27 días de amor, Rebeka! 💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap');
+  
+  :root {
+    --bg-primary: #8B5A8C;
+    --bg-secondary: #A06BA0;
+    --heart-pink: #F4A6CD;
+    --heart-yellow: #FFE066;
+    --heart-mint: #B8E6D3;
+    --heart-lavender: #D4A5D4;
+    --text-gold: #FFD700;
+    --text-white: #FFFFFF;
+    --text-dark: #4A4A4A;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Caveat', cursive;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  /* Corazones de fondo flotantes */
+  .floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  
+  .heart-bg {
+    position: absolute;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .heart-bg.pink {
+    background: var(--heart-pink);
+    width: 80px;
+    height: 65px;
+    border-radius: 40px 40px 15px 15px;
+    transform: rotate(-45deg);
+  }
+  
+  .heart-bg.pink::before,
+  .heart-bg.pink::after {
+    content: '';
+    position: absolute;
+    width: 52px;
+    height: 80px;
+    background: var(--heart-pink);
+    border-radius: 40px 40px 0 0;
+  }
+  
+  .heart-bg.pink::before {
+    left: 40px;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+  }
+  
+  .heart-bg.pink::after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+  }
+  
+  .heart-bg.yellow {
+    background: var(--heart-yellow);
+    width: 70px;
+    height: 55px;
+  }
+  
+  .heart-bg.mint {
+    background: var(--heart-mint);
+    width: 90px;
+    height: 70px;
+  }
+  
+  .heart-bg.lavender {
+    background: var(--heart-lavender);
+    width: 75px;
+    height: 60px;
+  }
+  
+  .star {
+    position: absolute;
+    color: var(--text-gold);
+    font-size: 20px;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { 
+      transform: translateY(0px) rotate(0deg); 
+    }
+    33% { 
+      transform: translateY(-15px) rotate(5deg); 
+    }
+    66% { 
+      transform: translateY(5px) rotate(-3deg); 
+    }
+  }
+  
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+  
+  /* Contenedor principal */
+  .main-container {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  
+  .title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--text-gold);
+    text-align: center;
+    margin-bottom: 1rem;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+    animation: titleGlow 3s ease-in-out infinite alternate;
+  }
+  
+  @keyframes titleGlow {
+    0% { text-shadow: 3px 3px 6px rgba(0,0,0,0.3); }
+    100% { 
+      text-shadow: 
+        3px 3px 6px rgba(0,0,0,0.3),
+        0 0 20px rgba(255, 215, 0, 0.6),
+        0 0 40px rgba(255, 215, 0, 0.4);
+    }
+  }
+  
+  .subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--text-white);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+  
+  .love-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 3rem 2.5rem;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 
+      0 20px 40px rgba(0,0,0,0.2),
+      0 0 0 1px rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+    animation: cardFloat 4s ease-in-out infinite;
+  }
+  
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .love-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+      radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+    animation: shimmer 8s linear infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .card-content {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .greeting {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--bg-primary);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 600;
+  }
+  
+  .message {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+  
+  .highlight {
+    background: linear-gradient(45deg, var(--heart-pink), var(--heart-yellow));
+    padding: 2px 8px;
+    border-radius: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    box-shadow: 0 2px 8px rgba(244, 166, 205, 0.4);
+  }
+  
+  .hearts-row {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+  
+  .interactive-heart {
+    width: 60px;
+    height: 50px;
+    border-radius: 30px 30px 10px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    transform: rotate(-5deg);
+  }
+  
+  .interactive-heart:nth-child(even) {
+    transform: rotate(5deg);
+  }
+  
+  .interactive-heart:hover {
+    transform: rotate(0deg) scale(1.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  
+  .interactive-heart.pink { background: var(--heart-pink); color: var(--text-dark); }
+  .interactive-heart.yellow { background: var(--heart-yellow); color: var(--text-dark); }
+  .interactive-heart.mint { background: var(--heart-mint); color: var(--text-dark); }
+  .interactive-heart.lavender { background: var(--heart-lavender); color: var(--text-dark); }
+  
+  .love-button {
+    background: linear-gradient(45deg, var(--heart-pink), var(--heart-yellow));
+    border: none;
+    color: var(--text-dark);
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    display: block;
+    margin: 2rem auto;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(244, 166, 205, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Caveat', cursive;
+  }
+  
+  .love-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(244, 166, 205, 0.6);
+  }
+  
+  .signature {
+    text-align: center;
+    margin-top: 2rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--bg-primary);
+    font-weight: 600;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .love-card {
+      padding: 2rem 1.5rem;
+      margin: 1rem;
+    }
+    
+    .hearts-row {
+      gap: 10px;
+    }
+    
+    .interactive-heart {
+      width: 50px;
+      height: 40px;
+      font-size: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- Corazones de fondo -->
+  <div class="floating-hearts" id="floating-hearts"></div>
+  
+  <div class="main-container">
+    <h1 class="title">¡27 días de amor!</h1>
+    <div class="subtitle">Para mi querida Rebeka</div>
+    
+    <div class="love-card">
+      <div class="card-content">
+        <h2 class="greeting">Mi amor de 27 días 💕</h2>
+        
+        <p class="message">
+          Han pasado exactamente <span class="highlight">27 días</span> desde que llegaste a mi vida, 
+          y aunque parece poco tiempo, cada día contigo ha sido como vivir un cuento de hadas. 
+          <span class="highlight">Eres mi persona favorita</span> y en estos 27 días 
+          me has demostrado lo hermoso que puede ser el amor.
+        </p>
+        
+        <div class="hearts-row">
+          <div class="interactive-heart pink" onclick="createLoveExplosion(event, 'pink')">27 Días</div>
+          <div class="interactive-heart yellow" onclick="createLoveExplosion(event, 'yellow')">Love</div>
+          <div class="interactive-heart mint" onclick="createLoveExplosion(event, 'mint')">You & Me</div>
+          <div class="interactive-heart lavender" onclick="createLoveExplosion(event, 'lavender')">Forever</div>
+        </div>
+        
+        <p class="message">
+          En estos 27 días tu sonrisa ha iluminado cada momento, tu risa se ha convertido 
+          en mi melodía favorita, y cada día contigo ha sido un regalo. 
+          <span class="highlight">Estos primeros 27 días</span> han sido perfectos, Rebeka.
+        </p>
+        
+        <button class="love-button" onclick="showLoveMessage()">
+          💌 Nuestros 27 Días 💌
+        </button>
+        
+        <div class="signature">
+          Con todo mi amor de estos 27 días,<br>
+          <span id="lover-name">Tu compañero de aventuras</span> 💖
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Crear corazones de fondo
+  function createBackgroundHearts() {
+    const container = document.getElementById('floating-hearts');
+    const heartTexts = ['27 DÍAS', 'LOVE', 'YOU & ME', 'FOREVER', 'TRUE LOVE', 'REBEKA', 'SWEET', 'CUTIE'];
+    const heartTypes = ['pink', 'yellow', 'mint', 'lavender'];
+    
+    // Crear corazones
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement('div');
+      heart.className = `heart-bg ${heartTypes[Math.floor(Math.random() * heartTypes.length)]}`;
+      heart.textContent = heartTexts[Math.floor(Math.random() * heartTexts.length)];
+      
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.top = Math.random() * 100 + '%';
+      heart.style.animationDelay = Math.random() * 6 + 's';
+      heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      
+      container.appendChild(heart);
+    }
+    
+    // Crear estrellas
+    for (let i = 0; i < 20; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.innerHTML = '✨';
+      
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 2 + 's';
+      star.style.fontSize = (Math.random() * 10 + 15) + 'px';
+      
+      container.appendChild(star);
+    }
+  }
+  
+  // Explosión de amor
+  function createLoveExplosion(event, heartType) {
+    const emojis = ['💕', '💖', '💗', '💓', '💝', '✨', '🌟', '💫', '🦋', '🌸'];
+    const colors = {
+      pink: '#F4A6CD',
+      yellow: '#FFE066',
+      mint: '#B8E6D3',
+      lavender: '#D4A5D4'
+    };
+    
+    for (let i = 0; i < 15; i++) {
+      const emoji = document.createElement('div');
+      emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.cssText = `
+        position: fixed;
+        font-size: 24px;
+        color: ${colors[heartType]};
+        pointer-events: none;
+        z-index: 1000;
+        left: ${event.clientX}px;
+        top: ${event.clientY}px;
+        animation: loveExplode 3s ease-out forwards;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      `;
+      
+      const angle = (Math.PI * 2 * i) / 15;
+      const velocity = 120 + Math.random() * 80;
+      
+      emoji.style.setProperty('--dx', Math.cos(angle) * velocity + 'px');
+      emoji.style.setProperty('--dy', Math.sin(angle) * velocity + 'px');
+      
+      document.body.appendChild(emoji);
+      
+      setTimeout(() => {
+        if (document.body.contains(emoji)) {
+          document.body.removeChild(emoji);
+        }
+      }, 3000);
+    }
+  }
+  
+  // Añadir animación CSS
+  const explosionStyle = document.createElement('style');
+  explosionStyle.textContent = `
+    @keyframes loveExplode {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  `;
+  document.head.appendChild(explosionStyle);
+  
+  // Mensajes de amor especiales para 27 días
+  const loveMessages = [
+    "🌱 En 27 días has plantado flores de felicidad en mi corazón",
+    "🌅 Cada uno de estos 27 días ha sido un amanecer hermoso contigo",
+    "🦋 En 27 días has transformado mi mundo en algo mágico",
+    "🌈 Estos 27 días han sido todos mis colores favoritos juntos",
+    "💎 27 días que valen más que todos los tesoros del mundo",
+    "🕊️ En 27 días mi corazón encontró paz y felicidad",
+    "🌺 27 días de florecimiento y crecimiento juntos",
+    "⭐ 27 días de luz y esperanza a tu lado"
+  ];
+  
+  function showLoveMessage() {
+    const message = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+    
+    const overlay = document.createElement('div');
+    overlay.style.cssText = `
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(139, 90, 140, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      animation: fadeIn 0.5s ease-out;
+    `;
+    
+    const messageBox = document.createElement('div');
+    messageBox.style.cssText = `
+      background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(244, 166, 205, 0.1) 100%);
+      padding: 3rem;
+      border-radius: 30px;
+      text-align: center;
+      max-width: 500px;
+      margin: 2rem;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      border: 3px solid #FFE066;
+      animation: messageGlow 0.8s ease-out;
+      position: relative;
+    `;
+    
+    messageBox.innerHTML = `
+      <div style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 1rem; color: #8B5A8C;">${message}</div>
+      <div style="font-family: 'Caveat', cursive; font-size: 1.3rem; color: #6c757d; margin-bottom: 2rem;">
+        Para ti, mi amor Rebeka - 27 días juntos 💕
+      </div>
+      <button onclick="this.parentElement.parentElement.remove()" style="
+        background: linear-gradient(45deg, #F4A6CD, #FFE066);
+        border: none;
+        color: #4A4A4A;
+        padding: 12px 24px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        font-family: 'Caveat', cursive;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(244, 166, 205, 0.4);
+      " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        Cerrar con Amor 💖
+      </button>
+    `;
+    
+    overlay.appendChild(messageBox);
+    document.body.appendChild(overlay);
+    
+    // Agregar estilos de animación
+    const animationStyle = document.createElement('style');
+    animationStyle.textContent = `
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes messageGlow {
+        0% {
+          opacity: 0;
+          transform: scale(0.8) translateY(30px);
+          box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+          box-shadow: 
+            0 30px 60px rgba(0,0,0,0.3),
+            0 0 40px rgba(255, 230, 102, 0.6);
+        }
+      }
+    `;
+    document.head.appendChild(animationStyle);
+  }
+  
+  // Inicializar cuando carga la página
+  document.addEventListener('DOMContentLoaded', () => {
+    createBackgroundHearts();
+  });
+  
+  // Cambiar firma al hacer clic
+  document.getElementById('lover-name').addEventListener('click', function() {
+    const names = [
+      'Tu compañero de aventuras',
+      'Quien disfruta cada día contigo',
+      'Tu admirador de 27 días',
+      'El que cuenta los días contigo',
+      'Tu cómplice de sonrisas'
+    ];
+    this.textContent = names[Math.floor(Math.random() * names.length)];
+  });
+</script>
+</body>
+</html>
